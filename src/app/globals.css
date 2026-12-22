@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --charcoal-deep: #0f172a;
+  --charcoal-surface: #1e293b;
+  --charcoal-elevated: #283548;
+  --off-white: #faf9f6;
+  --surface-white: #ffffff;
+  --stone-border: #e5e7eb;
+  --stone-muted: #f3f1ec;
+  --amber-gold: #d97706;
+  --amber-gold-hover: #b45309;
+  --amber-gold-soft: #fef3c7;
+  --whatsapp-green: #16a34a;
+  --whatsapp-green-hover: #15803d;
+  --ink-primary: #0f172a;
+  --ink-muted: #475569;
+  --ink-light: #f8fafc;
+  --ink-light-muted: #cbd5e1;
+}
+
+@theme inline {
+  --color-charcoal-deep: var(--charcoal-deep);
+  --color-charcoal-surface: var(--charcoal-surface);
+  --color-charcoal-elevated: var(--charcoal-elevated);
+  --color-off-white: var(--off-white);
+  --color-stone-border: var(--stone-border);
+  --color-stone-muted: var(--stone-muted);
+  --color-amber-gold: var(--amber-gold);
+  --color-amber-gold-hover: var(--amber-gold-hover);
+  --color-amber-gold-soft: var(--amber-gold-soft);
+  --color-whatsapp: var(--whatsapp-green);
+  --color-whatsapp-hover: var(--whatsapp-green-hover);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-light: var(--ink-light);
+  --color-ink-light-muted: var(--ink-light-muted);
+  --font-sans: var(--font-cairo), "Cairo", system-ui, sans-serif;
+  --font-mono: var(--font-cairo), "Cairo", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-cairo), "Cairo", system-ui, sans-serif;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--off-white);
+  color: var(--ink-primary);
+  font-family: var(--font-cairo), "Cairo", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select,
+option {
+  font-family: var(--font-cairo), "Cairo", system-ui, sans-serif;
+}
+
+/* Prevent iOS Safari auto-zoom on input focus */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+::selection {
+  background-color: rgba(217, 119, 6, 0.24);
+  color: var(--ink-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--off-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.dir-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.22s ease-out both;
+}
